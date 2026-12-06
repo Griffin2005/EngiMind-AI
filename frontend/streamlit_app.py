@@ -2,18 +2,13 @@ import os
 import streamlit as st
 import requests
 
-# Get backend URL from environment variables or Streamlit secrets
-BACKEND_URL = os.getenv("BACKEND_URL")
-
-if not BACKEND_URL:
-    try:
-        BACKEND_URL = st.secrets["BACKEND_URL"]
-    except Exception:
-        BACKEND_URL = "http://localhost:8000"
+# Get backend URL from Streamlit Cloud secrets or local environment
+try:
+    BACKEND_URL = st.secrets["BACKEND_URL"]
+except Exception:
+    BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
 
 API_URL = f"{BACKEND_URL.rstrip('/')}/chat"
-
-
 
 st.set_page_config(
     page_title="EngiMind",
@@ -174,19 +169,14 @@ if question:
                 response = requests.post(
                     API_URL,
                     json={
-                        "question": (
-                            f"Focus domain: {selected_domain}\n\n"
-                            f"Question: {question}"
-                        ),
+                        "question": prompt,
                         "history": history
                     },
-                    timeout=130
+                    timeout=180
                 )
 
                 response.raise_for_status()
-
                 result = response.json()
-
                 answer = result["answer"]
 
                 st.markdown(answer)
