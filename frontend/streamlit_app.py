@@ -1,22 +1,18 @@
-import os
 import streamlit as st
 import requests
+import os
 
-# Get backend URL from Streamlit Cloud secrets or local environment
+# Backend configuration
 try:
     BACKEND_URL = st.secrets["BACKEND_URL"]
-except Exception:
-    BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
+except (KeyError, FileNotFoundError):
+    BACKEND_URL = os.getenv("BACKEND_URL")
+
+if not BACKEND_URL:
+    st.error("Backend URL is not configured.")
+    st.stop()
 
 API_URL = f"{BACKEND_URL.rstrip('/')}/chat"
-
-st.set_page_config(
-    page_title="EngiMind",
-    page_icon="🧠",
-    layout="wide"
-)
-
-API_URL = "http://localhost:8000/chat"
 
 
 # -------------------------------
