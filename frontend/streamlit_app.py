@@ -136,22 +136,20 @@ for message in st.session_state.messages:
 # CHAT INPUT
 # -------------------------------
 
-question = st.chat_input(
-    "Ask EngiMind anything about engineering..."
-)
+# Chat input
+prompt = st.chat_input("Ask your engineering question...")
 
-
-if question:
-
+if prompt:
+    # Display user message
     st.session_state.messages.append({
         "role": "user",
-        "content": question
+        "content": prompt
     })
 
     with st.chat_message("user"):
+        st.markdown(prompt)
 
-        st.markdown(question)
-
+    # Get conversation history
     history = [
         {
             "role": message["role"],
@@ -160,12 +158,11 @@ if question:
         for message in st.session_state.messages[:-1]
     ]
 
+    # Call deployed FastAPI backend
     with st.chat_message("assistant"):
-
         with st.spinner("EngiMind is thinking..."):
 
             try:
-
                 response = requests.post(
                     API_URL,
                     json={
@@ -177,22 +174,21 @@ if question:
 
                 response.raise_for_status()
                 result = response.json()
+
                 answer = result["answer"]
 
                 st.markdown(answer)
 
-                st.caption(
-                    f"Confidence: {result['confidence']} | "
-                    f"Latency: {result['latency']} sec | "
-                    f"Tokens: {result['total_tokens']}"
-                )
-
                 st.session_state.messages.append({
                     "role": "assistant",
-                    "content": answer,
-                    "metrics": result
+                    "content": answer
                 })
 
-            except requests.exceptions.RequestException as e:
+                # Display metrics
+                st.caption(
+                    f"Confidence: {result.get('confidence', 'N/A')} | "
+                    f"Latency: {result.get('latency', 'N/A')} sec"
+                )
 
+            except requests.exceptions.RequestException as e:
                 st.error(f"Unable to connect to EngiMind: {e}")
