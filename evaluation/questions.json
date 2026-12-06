@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "domain": "Python",
+    "question": "Explain Python decorators with a practical code example."
+  },
+  {
+    "id": 2,
+    "domain": "Python",
+    "question": "Explain the difference between shallow copy and deep copy."
+  },
+  {
+    "id": 3,
+    "domain": "Machine Learning",
+    "question": "Explain the bias-variance trade-off and its relationship with overfitting."
+  },
+  {
+    "id": 4,
+    "domain": "Machine Learning",
+    "question": "Explain Random Forest and how it reduces overfitting."
+  },
+  {
+    "id": 5,
+    "domain": "Deep Learning",
+    "question": "Explain backpropagation and the role of the chain rule."
+  },
+  {
+    "id": 6,
+    "domain": "Deep Learning",
+    "question": "Explain the difference between CNN and RNN architectures."
+  },
+  {
+    "id": 7,
+    "domain": "API Engineering",
+    "question": "Explain JWT authentication and demonstrate its implementation in FastAPI."
+  },
+  {
+    "id": 8,
+    "domain": "API Engineering",
+    "question": "Explain API rate limiting and common implementation strategies."
+  },
+  {
+    "id": 9,
+    "domain": "System Design",
+    "question": "Explain database sharding and replication with practical examples."
+  },
+  {
+    "id": 10,
+    "domain": "System Design",
+    "question": "Design a scalable URL shortening service and explain its architecture."
+  }
+]

@@ -1,0 +1,43 @@
+PYTHON ENGINEERING KNOWLEDGE BASE
+
+1. Overview
+Python is a high-level, general-purpose programming language used for automation, backend services, data engineering, scientific computing, machine learning, and scripting. Its syntax emphasizes readability, and its runtime provides dynamic typing, automatic memory management, and a large standard library. Python is commonly used with virtual environments so that each project can maintain its own dependencies and versions.
+
+2. Core language concepts
+A Python program is made from expressions, statements, functions, classes, modules, and packages. Common built-in data types include int, float, bool, str, list, tuple, set, and dict. Lists are ordered and mutable; tuples are ordered and immutable; sets store unique hashable values; dictionaries map hashable keys to values. Choose a data structure based on the operations required. For example, use a set for frequent membership checks and a dictionary for key-based lookup.
+
+Python uses indentation to define suites of statements. Conditional logic uses if, elif, and else. Iteration commonly uses for and while. The range function produces arithmetic progressions, while enumerate provides an index alongside each item. zip iterates over multiple iterables in parallel. List, dictionary, and set comprehensions provide concise ways to construct collections, but deeply nested comprehensions can reduce readability.
+
+3. Functions and scope
+Functions are defined with def and may accept positional, keyword, default, and variable-length arguments. A function should normally perform one coherent task and communicate results through its return value. Avoid mutable default arguments such as an empty list because the same object is reused across calls. Prefer None and create a new object inside the function.
+
+Python resolves names using the LEGB rule: Local, Enclosing, Global, and Built-in. Keep global state limited because it makes programs harder to test. Type hints document expected inputs and outputs, for example def total(values: list[float]) -> float. Type hints improve editor support and static analysis, but they do not automatically validate values at runtime.
+
+4. Object-oriented programming
+A class defines a type that combines data and behavior. An instance stores object-specific state. __init__ initializes an instance, and self refers to the current instance. Encapsulation means exposing a clear interface while keeping implementation details internal. Inheritance allows a class to specialize another class, while composition builds complex behavior by combining objects. Prefer composition when it produces looser coupling.
+
+Polymorphism allows different objects to respond to the same interface. Abstract base classes and protocols can describe expected behavior. Use dataclasses for classes that primarily store data. Do not introduce classes simply to wrap a few unrelated functions; choose the simplest design that communicates the domain clearly.
+
+5. Exceptions and resource management
+Exceptions represent failures or exceptional conditions. Use try and except around operations that can fail, catch specific exception types, and provide useful context. Avoid broad except clauses that silently hide defects. Use finally for cleanup that must happen regardless of success. Context managers, commonly used through the with statement, manage resources such as files and locks. For example, with open(path, encoding="utf-8") as handle ensures the file is closed even if reading fails.
+
+6. Modules, environments, and dependencies
+A module is a Python file that can be imported. A package organizes related modules. Keep application code separate from scripts, tests, configuration, and data. Use a virtual environment to isolate project dependencies. Record direct dependencies in requirements.txt or a project configuration file, and pin versions when reproducibility is important. Do not commit virtual environments, secrets, caches, or local machine configuration to version control.
+
+Configuration and credentials should be supplied through environment variables or a secret manager. A .env file can be useful for local development, but it must be excluded from Git. Never hard-code API keys in source code or print them in logs.
+
+7. Testing and quality
+Unit tests validate small units of behavior. Integration tests validate interactions between components such as a database and an API. End-to-end tests exercise a complete user workflow. Tests should cover normal inputs, boundary conditions, invalid inputs, and failure paths. Use deterministic fixtures and avoid depending on live external services in ordinary unit tests.
+
+Readable code uses meaningful names, small functions, consistent formatting, and clear error messages. Linters and formatters can enforce style. Logging should record useful operational context without exposing passwords, tokens, personal data, or other secrets.
+
+8. Performance and common mistakes
+Measure performance before optimizing. Algorithmic complexity often matters more than small syntax changes. Avoid repeatedly concatenating large strings in loops; collect pieces and join them. Use generators for streaming large sequences when materializing all values would consume excessive memory. Use vectorized operations in numerical libraries when appropriate.
+
+Common mistakes include confusing is with ==, modifying a collection while iterating over it, assuming dictionary order is random, swallowing exceptions, using mutable defaults, and relying on implicit working directories. Write explicit tests for edge cases and document assumptions.
+
+9. Engineering scenario
+Suppose a service reads a large CSV file, validates each row, and sends valid records to an API. A robust design separates parsing, validation, transformation, and network delivery. It streams rows instead of loading the entire file when the file may be large. It retries transient network errors with bounded exponential backoff, but does not retry permanent validation failures. It records a stable identifier for each submitted record so that retries do not create duplicate effects. This separation makes the system easier to test and operate.
+
+10. Practical best practices
+Use a supported Python version, isolate dependencies, validate untrusted input, handle exceptions explicitly, write automated tests, keep secrets outside source control, and document how to install and run the project. Favor simple, observable designs over clever code. A maintainable Python application is one whose behavior, dependencies, and operational assumptions can be understood by another engineer.

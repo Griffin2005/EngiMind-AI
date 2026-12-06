@@ -1,0 +1,46 @@
+MACHINE LEARNING ENGINEERING KNOWLEDGE BASE
+
+1. What machine learning is
+Machine learning is a field in which computer systems learn patterns from data to make predictions, classifications, rankings, or decisions. A typical workflow defines a problem, collects data, explores and validates it, prepares features, selects a model, trains the model, evaluates it on unseen data, and deploys it. The objective is not merely to achieve a high training score; the model must generalize to new examples from the intended environment.
+
+2. Main learning paradigms
+Supervised learning uses labeled examples. Classification predicts discrete categories, such as whether a transaction is fraudulent. Regression predicts a numeric value, such as delivery time. Unsupervised learning uses data without target labels to discover structure. Clustering groups similar observations, while dimensionality reduction represents data with fewer variables. Reinforcement learning studies agents that learn actions through interaction and reward.
+
+3. Data preparation
+Data quality often determines model quality. Inspect missing values, duplicates, inconsistent units, invalid categories, and unusual distributions. Missing values may be handled by removing records when justified, imputing a statistic, or using a model-aware strategy. The choice should be learned from training data only. Outliers should be investigated rather than automatically removed; they may represent data errors or important rare events.
+
+Categorical variables may be encoded using one-hot encoding, ordinal encoding, or another representation appropriate to the meaning of the categories. Numeric variables may need scaling. Standardization subtracts the training mean and divides by the training standard deviation. Min-max scaling maps values to a chosen range. Tree-based models often need less scaling than distance-based methods or gradient-based models.
+
+4. Train, validation, and test data
+A training set fits model parameters. A validation set supports model selection and hyperparameter tuning. A test set provides a final estimate of performance after decisions are complete. For time-dependent data, use chronological splits rather than random shuffling. For grouped observations, ensure that records from the same entity do not leak across splits.
+
+Data leakage occurs when information unavailable at prediction time influences training or evaluation. Examples include using a future outcome as a feature, preprocessing the entire dataset before splitting, or allowing near-duplicate records into both training and test sets. Fit preprocessing transformations on training data and apply the learned transformations to validation and test data.
+
+5. Common algorithms
+Linear regression models a numeric target as a weighted combination of input features. Logistic regression models class probabilities and is commonly used for binary classification. Decision trees split the feature space into regions using learned rules. Random forests average predictions from many trees trained with randomness, often improving stability. Gradient boosting builds an additive sequence of weak learners to reduce errors.
+
+K-nearest neighbors predicts using nearby training examples and is sensitive to feature scale and distance choice. Support vector machines seek a decision boundary with a large margin and may use kernels for nonlinear patterns. Naive Bayes applies Bayes' rule with simplifying conditional-independence assumptions. K-means partitions observations into a chosen number of clusters by minimizing within-cluster squared distances; it is sensitive to scaling, initialization, and the selected number of clusters.
+
+6. Evaluation metrics
+For classification, accuracy is the fraction of correct predictions, but it can be misleading when classes are imbalanced. Precision measures the fraction of predicted positives that are correct. Recall measures the fraction of actual positives found. The F1 score is the harmonic mean of precision and recall. A confusion matrix shows true positives, true negatives, false positives, and false negatives. ROC-AUC evaluates ranking across thresholds; precision-recall analysis can be more informative for rare positive classes.
+
+For regression, mean absolute error measures average absolute error. Mean squared error penalizes large errors more strongly, and root mean squared error is expressed in the target's units. R-squared compares the model with a baseline based on the target mean, but should not be interpreted as proof of causal explanation.
+
+7. Cross-validation and tuning
+K-fold cross-validation divides training data into K folds. Each fold is used once for validation while the remaining folds are used for fitting. The scores are aggregated to estimate performance. Stratified folds preserve class proportions for classification. Hyperparameters control the learning procedure rather than being learned directly as model coefficients. Grid search tests a specified set of combinations; randomized search samples combinations and can be more efficient for large search spaces.
+
+8. Overfitting, underfitting, and regularization
+Overfitting occurs when a model learns noise or accidental details of training data and performs poorly on new data. Underfitting occurs when a model is too simple or insufficiently trained to capture useful patterns. Regularization discourages overly complex solutions. L1 regularization can drive some coefficients to zero; L2 regularization shrinks coefficients. Tree depth limits, early stopping, dropout in neural networks, and more representative data can also reduce overfitting.
+
+The bias-variance trade-off describes the balance between errors from overly simple assumptions and sensitivity to the particular training sample. More complex models may reduce bias but increase variance. Evaluation on reliable held-out data helps determine whether added complexity is useful.
+
+9. Reproducibility and deployment
+Record the dataset version, feature definitions, preprocessing steps, model configuration, random seeds where applicable, evaluation metrics, and code version. Package preprocessing with the model so that training and inference use the same transformations. Validate input schemas and monitor missing features, prediction distributions, latency, and performance when labels become available.
+
+A model can degrade when the data distribution changes. This is called data drift; changes in the relationship between inputs and outcomes are sometimes called concept drift. Monitoring should trigger investigation, not automatic retraining without validation.
+
+10. Engineering example
+For a customer churn classifier, define the prediction time and label window first. Construct features only from information available before that time. Split data by time or customer to prevent leakage. Compare a simple baseline with logistic regression and tree-based models. Choose metrics based on the cost of missed churners versus unnecessary retention actions. Calibrate probabilities if downstream decisions rely on them. Deploy with input validation, logging, monitoring, and a rollback plan.
+
+11. Responsible practice
+Check whether data is representative and whether errors differ across relevant groups. Protect personal information, minimize collection, define retention rules, and restrict access. Communicate model limitations and keep a human review process for consequential decisions. A strong ML system combines sound statistical evaluation with reliable software engineering and responsible data handling.

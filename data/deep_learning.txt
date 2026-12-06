@@ -1,0 +1,47 @@
+DEEP LEARNING ENGINEERING KNOWLEDGE BASE
+
+1. Overview
+Deep learning is a branch of machine learning that uses neural networks with multiple layers to learn representations from data. It is widely used in image recognition, speech processing, natural language processing, recommendation, and scientific applications. Deep learning can learn complex features, but it often requires substantial data, compute, careful experimentation, and monitoring.
+
+2. Neurons and layers
+A basic artificial neuron computes a weighted sum of its inputs, adds a bias, and applies an activation function. A layer contains many such units. A feed-forward network passes information from input layers through hidden layers to an output layer. The architecture determines how information is represented and transformed.
+
+Common activation functions include ReLU, sigmoid, and tanh. ReLU returns zero for negative inputs and the input itself for positive inputs. Sigmoid maps values to the interval from zero to one and is often used for binary output probabilities. Tanh maps values to minus one through one. Softmax converts a vector of logits into a probability distribution across classes. Activation choice affects gradient flow and optimization.
+
+3. Training and backpropagation
+Training adjusts weights and biases to minimize a loss function. A forward pass computes predictions. The loss compares predictions with target values. Backpropagation applies the chain rule to calculate gradients of the loss with respect to model parameters. An optimizer uses these gradients to update parameters.
+
+Gradient descent updates parameters in the direction that reduces the loss. Stochastic gradient descent uses individual or small batches of examples. Mini-batch training is common because it balances computational efficiency and gradient stability. Adam adapts learning rates using estimates of first and second moments of gradients. Learning rate is a critical hyperparameter: a value that is too high may cause unstable training, while a value that is too low may make learning very slow.
+
+4. Loss functions
+Mean squared error is commonly used for regression. Binary cross-entropy is used for binary classification with probability outputs. Categorical cross-entropy is used for mutually exclusive multi-class classification. The output layer and loss function must match the task and label representation. For example, a multi-class classifier commonly uses logits with a cross-entropy implementation that applies the appropriate normalization internally.
+
+5. Neural network architectures
+A multilayer perceptron is a general feed-forward architecture. Convolutional neural networks use local filters and shared weights to learn spatial patterns, making them useful for images and other grid-like data. Recurrent neural networks process sequences while maintaining a hidden state. LSTM and GRU units were designed to improve the handling of longer dependencies in recurrent models.
+
+Transformers use attention mechanisms to model relationships between tokens or other sequence elements. Self-attention computes how strongly each position should use information from other positions. Multi-head attention learns several relationship patterns in parallel. Transformers are widely used in language models, vision systems, and multimodal applications.
+
+6. Regularization and generalization
+Deep networks can overfit. Dropout randomly disables selected activations during training, reducing reliance on particular pathways. Weight decay penalizes large parameter values. Data augmentation creates label-preserving variations, such as image crops or flips when those transformations are valid for the task. Early stopping monitors validation performance and stops training when improvement stalls. Batch normalization and layer normalization help stabilize activation distributions, although their behavior differs between training and inference.
+
+7. Training workflow
+Start with a clear task definition and a simple baseline. Inspect and split the dataset before fitting preprocessing operations. Choose an architecture appropriate to the data and task. Establish a reproducible training configuration that records model version, dataset version, random seed, optimizer, learning rate, batch size, number of epochs, and hardware. Track training and validation loss, task metrics, and resource use.
+
+If training loss decreases while validation loss rises, the model may be overfitting. If both remain high, the model may be underfitting, the learning rate may be unsuitable, or the data pipeline may contain a problem. Check labels, tensor shapes, normalization, class balance, and loss configuration before making the model larger.
+
+8. Compute and memory
+Training requires memory for parameters, gradients, optimizer states, and intermediate activations. Larger batches can improve hardware utilization but consume more memory. Mixed-precision training can reduce memory use and improve throughput on compatible hardware, but numerical stability must be monitored. Gradient accumulation simulates a larger effective batch by accumulating gradients across smaller batches. Checkpointing saves model state so that long training runs can resume after interruption.
+
+9. Evaluation and inference
+Evaluate on data that was not used for training or model selection. Use task-appropriate metrics and inspect representative errors. For classification, consider calibration and threshold selection as well as accuracy. For generation tasks, automated metrics may not capture factuality, usefulness, safety, or instruction following, so human evaluation and task-specific test sets are valuable.
+
+Inference is the process of using a trained model to produce outputs. Production inference should validate inputs, handle timeouts, control batch sizes, and expose useful latency and error metrics. Models may be exported or served through a framework-specific runtime. Keep the exact preprocessing and tokenizer configuration consistent with training.
+
+10. Common failure modes
+A model that does not learn may have a broken gradient path, incorrect labels, mismatched output dimensions, an unsuitable learning rate, or improperly normalized inputs. Exploding gradients can create unstable updates; gradient clipping can limit gradient magnitude. Vanishing gradients can make early layers learn slowly; activation functions, normalization, residual connections, and architecture choice can help. Data leakage can make validation scores look unrealistically strong.
+
+11. Practical engineering example
+For an image classifier, first inspect class counts and image quality. Create train, validation, and test splits that avoid near-duplicate leakage. Resize and normalize images consistently. Start with a small CNN or a pretrained architecture when allowed. Apply augmentation only to training data. Track per-class precision and recall, inspect a confusion matrix, and review misclassified images. Package preprocessing with the model and test inference on images from the expected deployment environment.
+
+12. Responsible deployment
+Deep learning systems can reproduce biases in their training data and may fail under distribution shifts. Assess performance across relevant subgroups, document limitations, protect training data, and provide human oversight where errors have serious consequences. Monitor input quality, drift, latency, and failure rates after deployment.

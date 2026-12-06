@@ -1,0 +1,983 @@
+id,domain,question,answer,confidence,prompt_tokens,completion_tokens,latency_seconds,status
+1,Python,Explain Python decorators with a practical code example.,"**Python Decorators**
+=====================
+
+Python decorators are a powerful feature that allows programmers to modify the behavior of a function without changing its source code. They provide a way to wrap another function to extend the behavior of the wrapped function, without permanently modifying it.
+
+**What is a Decorator?**
+------------------------
+
+A decorator is a small function that takes another function as an argument and returns a new function that ""wraps"" the original function. The new function produced by the decorator is then called instead of the original function when it's invoked.
+
+**Basic Syntax**
+---------------
+
+Here's a basic example of a decorator:
+```python
+def my_decorator(func):
+    def wrapper():
+        print(""Something is happening before the function is called."")
+        func()
+        print(""Something is happening after the function is called."")
+    return wrapper
+
+@my_decorator
+def say_hello():
+    print(""Hello!"")
+
+say_hello()
+```
+In this example, `my_decorator` is a function that takes `func` as an argument and returns a new function `wrapper`. The `wrapper` function calls `func()` and adds some additional behavior before and after the call.
+
+**How Decorators Work**
+----------------------
+
+Here's a step-by-step explanation of how decorators work:
+
+1. The `@my_decorator` syntax above the `say_hello` function is just a shortcut for `say_hello = my_decorator(say_hello)`.
+2. When `say_hello` is called, Python actually calls the `wrapper` function returned by `my_decorator`.
+3. The `wrapper` function calls `func()` (which is `say_hello` in this case).
+4. The `wrapper` function then returns `None` (or whatever value `func` returns).
+
+**Real-World Example: Timing Function Execution**
+---------------------------------------------
+
+Here's an example of a decorator that times how long a function takes to execute:
+```python
+import time
+
+def timer_decorator(func):
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        result = func(*args, **kwargs)
+        end_time = time.time()
+        print(f""Function {func.__name__} took {end_time - start_time} seconds to execute."")
+        return result
+    return wrapper
+
+@timer_decorator
+def slow_function():
+    time.sleep(2)  # Simulate a slow operation
+
+slow_function()
+```
+In this example, the `timer_decorator` measures the time it takes for `slow_function` to execute and prints the result.
+
+**Use Cases**
+-------------
+
+Decorators have many use cases, including:
+
+* Logging function calls and execution times
+* Authentication and authorization
+* Caching function results
+* Error handling and exception handling
+* AOP (Aspect-Oriented Programming) concepts like logging, security, and caching
+
+**Best Practices**
+------------------
+
+* Keep decorators simple and focused on a single task.
+* Use meaningful names for decorators and wrapper functions.
+* Avoid using decorators that modify the original function's behavior in unexpected ways.
+* Use the `@` syntax to make decorators more readable and concise.",89.44,160,627,15.656,SUCCESS
+2,Python,Explain the difference between shallow copy and deep copy.,"**Shallow Copy vs Deep Copy**
+================================
+
+In programming, copying objects is a common operation that can be performed using various techniques. There are two primary types of copying: shallow copy and deep copy. Understanding the difference between them is crucial to avoid unintended behavior in your code.
+
+**Shallow Copy**
+---------------
+
+A shallow copy creates a new object and (to the extent possible) inserts references to the original elements. This means that if you modify a sub-object of the original object, the same modification will be reflected in the copied object.
+
+**Example: Shallow Copy**
+```python
+import copy
+
+original_list = [[1, 2], [3, 4]]
+shallow_copy = copy.copy(original_list)
+
+original_list.append([5, 6])
+print(shallow_copy)  # Output: [[1, 2], [3, 4], [5, 6]]
+
+original_list[0][0] = 'X'
+print(shallow_copy)  # Output: [['X', 2], [3, 4], [5, 6]]
+```
+In this example, the shallow copy of the original list contains a reference to the same sub-list `[1, 2]` as the original list. When we modify the sub-list, the change is reflected in both the original and the shallow copy.
+
+**Deep Copy**
+-------------
+
+A deep copy creates a new object and recursively inserts copies of the original elements. This means that if you modify a sub-object of the original object, the change will not be reflected in the copied object.
+
+**Example: Deep Copy**
+```python
+import copy
+
+original_list = [[1, 2], [3, 4]]
+deep_copy = copy.deepcopy(original_list)
+
+original_list.append([5, 6])
+print(deep_copy)  # Output: [[1, 2], [3, 4]]
+
+original_list[0][0] = 'X'
+print(deep_copy)  # Output: [[1, 2], [3, 4]]
+```
+In this example, the deep copy of the original list contains a completely independent copy of the sub-list `[1, 2]`, which is not affected by the modification made to the original list.
+
+**When to Use Each**
+--------------------
+
+* Use shallow copy when:
+	+ You want to create a new object that shares the same sub-objects as the original object.
+	+ You don't need to modify the sub-objects.
+* Use deep copy when:
+	+ You want to create a completely independent copy of the original object.
+	+ You need to modify the sub-objects without affecting the original object.
+
+In summary, shallow copy creates a new object with references to the original elements, while deep copy creates a new object with completely independent copies of the original elements.",91.32,161,577,14.429,SUCCESS
+3,Machine Learning,Explain the bias-variance trade-off and its relationship with overfitting.,"**Bias-Variance Trade-off and Overfitting**
+=====================================
+
+The bias-variance trade-off is a fundamental concept in machine learning that describes the relationship between the complexity of a model and its performance on unseen data. It is closely related to overfitting, which is a common problem in machine learning.
+
+**Bias**
+--------
+
+Bias refers to the difference between the model's predicted values and the true values. A model with high bias is too simple and fails to capture the underlying patterns in the data. On the other hand, a model with low bias is too complex and overfits the training data.
+
+**Variance**
+---------
+
+Variance measures the spread of the model's predicted values around the mean. A model with high variance is too flexible and fits the noise in the training data, resulting in poor performance on unseen data.
+
+**Bias-Variance Trade-off**
+-------------------------
+
+The bias-variance trade-off states that as a model becomes more complex (i.e., its capacity to fit the training data increases), its bias decreases, but its variance also increases. Conversely, as a model becomes less complex, its bias increases, but its variance decreases.
+
+**Mathematical Representation**
+-----------------------------
+
+Let's consider a simple linear regression model:
+
+`y = w0 + w1 * x + ε`
+
+where `y` is the predicted value, `w0` and `w1` are the model parameters, `x` is the input feature, and `ε` is the error term.
+
+The bias of the model is the difference between the model's predicted value and the true value:
+
+`Bias = E(y_true - y_pred)`
+
+The variance of the model is the variance of the error term:
+
+`Variance = Var(ε)`
+
+The bias-variance trade-off can be represented as:
+
+`Bias-Variance Trade-off = Bias^2 - Variance`
+
+**Overfitting**
+--------------
+
+Overfitting occurs when a model is too complex and fits the training data too closely, resulting in poor performance on unseen data. This happens when the model's variance is too high, causing it to fit the noise in the training data.
+
+**Relationship between Bias-Variance Trade-off and Overfitting**
+--------------------------------------------------------
+
+When the bias-variance trade-off is unbalanced, the model may overfit the training data. If the bias is too low, the model is too flexible and fits the noise in the training data, resulting in overfitting. Conversely, if the bias is too high, the model is too simple and fails to capture the underlying patterns in the data.
+
+**Code Example**
+--------------
+
+Here's an example of how to visualize the bias-variance trade-off using Python and scikit-learn:
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.datasets import make_regression
+
+# Generate some sample data
+X, y = make_regression(n_samples=100, n_features=1, noise=0.1)
+
+# Create a linear regression model with different complexities
+models = []
+for n_features in [1, 10, 100]:
+    model = LinearRegression()
+    model.fit(X, y)
+    models.append(model)
+
+# Plot the bias-variance trade-off
+plt.figure(figsize=(8, 6))
+for i, model in enumerate(models):
+    bias = model.coef_[0]
+    variance = model.score(X, X)
+    plt.scatter(n_features, bias-variance, label=f'n_features={n_features}')
+
+plt.xlabel('Model Complexity')
+plt.ylabel('Bias-Variance Trade-off')
+plt.title('Bias-Variance Trade-off')
+plt.legend()
+plt.show()
+```
+This code generates some sample data and creates a linear regression model with different complexities (1, 10, and 100 features). It then plots the bias-variance trade-off for each model.
+
+**Conclusion**
+----------
+
+The bias-variance trade-off is a fundamental concept in machine learning that describes the relationship between the complexity of a model and its performance on unseen data. Overfitting occurs when the model's variance is too high, causing it to fit the noise in the training data. By understanding the bias-variance trade-off, you can design models that balance complexity and performance, avoiding overfitting and achieving better generalization.",87.99,166,869,21.26,SUCCESS
+4,Machine Learning,Explain Random Forest and how it reduces overfitting.,"**Random Forest: A Technique to Reduce Overfitting**
+=====================================================
+
+Random Forest is an ensemble learning method that combines multiple decision trees to improve the accuracy and robustness of a model. It is particularly useful in reducing overfitting, a common problem in machine learning where a model becomes too specialized to the training data and fails to generalize well to new, unseen data.
+
+**What is Overfitting?**
+------------------------
+
+Overfitting occurs when a model is too complex and fits the training data too closely, resulting in poor performance on new, unseen data. This happens when the model has too many parameters and is able to fit the noise in the training data, rather than the underlying patterns.
+
+**How Random Forest Works**
+---------------------------
+
+Random Forest works by creating multiple decision trees and combining their predictions. Here's a step-by-step explanation:
+
+1. **Bootstrap Sampling**: Random Forest starts by creating a new dataset by randomly sampling with replacement from the original training data. This is called bootstrap sampling.
+2. **Decision Tree Creation**: A decision tree is created on the bootstrap sample. Each decision tree is trained on a subset of the features and a random subset of the training data.
+3. **Feature Selection**: At each node of the decision tree, a random subset of features is selected from the original feature set.
+4. **Prediction**: The decision tree makes a prediction on the training data.
+5. **Voting**: The predictions from all the decision trees are combined using voting. The class with the most votes is the final prediction.
+
+**How Random Forest Reduces Overfitting**
+--------------------------------------
+
+Random Forest reduces overfitting in several ways:
+
+1. **Ensemble Effect**: By combining multiple decision trees, Random Forest reduces the variance of the model, making it less prone to overfitting.
+2. **Reduced Model Complexity**: Each decision tree is relatively simple, reducing the overall complexity of the model.
+3. **Feature Selection**: Random Forest selects a random subset of features at each node, reducing the impact of any single feature on the model.
+4. **Bootstrap Sampling**: Random sampling with replacement ensures that the model is not biased towards any particular subset of the training data.
+
+**Example Code (Python)**
+```python
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+# Load the iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Split the data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Create a Random Forest classifier
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+
+# Train the model
+rf.fit(X_train, y_train)
+
+# Make predictions on the test set
+y_pred = rf.predict(X_test)
+
+# Evaluate the model
+print(""Accuracy:"", rf.score(X_test, y_test))
+```
+In this example, we create a Random Forest classifier with 100 decision trees and train it on the iris dataset. We then evaluate its performance on the test set.
+
+**Conclusion**
+----------
+
+Random Forest is a powerful technique for reducing overfitting in machine learning models. By combining multiple decision trees and using bootstrap sampling, Random Forest reduces the complexity of the model and improves its generalization performance.",87.93,162,686,16.594,SUCCESS
+5,Deep Learning,Explain backpropagation and the role of the chain rule.,"Backpropagation and the Chain Rule
+================================
+
+Backpropagation is an essential algorithm in machine learning, particularly in neural networks. It's used to train artificial neural networks by minimizing the error between predicted and actual outputs. The Chain Rule plays a crucial role in backpropagation, making it a fundamental concept in deep learning.
+
+What is Backpropagation?
+------------------------
+
+Backpropagation is an optimization algorithm used to train artificial neural networks. It works by iteratively adjusting the model's parameters to minimize the difference between predicted and actual outputs. The process involves the following steps:
+
+1.  **Forward Pass**: The model makes predictions on the input data.
+2.  **Error Calculation**: The difference between predicted and actual outputs is calculated.
+3.  **Backward Pass**: The error is propagated backwards through the network, adjusting the model's parameters to minimize the error.
+
+The Chain Rule
+-------------
+
+The Chain Rule is a fundamental concept in calculus that describes how to compute the derivative of a composite function. In the context of backpropagation, the Chain Rule is used to compute the gradients of the loss function with respect to the model's parameters.
+
+Given a neural network with multiple layers, the Chain Rule can be applied recursively to compute the gradients of the loss function with respect to each layer's parameters.
+
+Mathematical Representation
+-------------------------
+
+Let's consider a simple neural network with two layers:
+
+*   Input Layer: `x`
+*   Hidden Layer: `h(x)`
+*   Output Layer: `y`
+
+The loss function `L` can be represented as:
+
+`L = (1/2) \* (y - y_true)^2`
+
+Using the Chain Rule, we can compute the gradients of the loss function with respect to each layer's parameters:
+
+*   `dL/dy`: The gradient of the loss function with respect to the output layer's parameters
+*   `dL/dh`: The gradient of the loss function with respect to the hidden layer's parameters
+*   `dL/dx`: The gradient of the loss function with respect to the input layer's parameters
+
+Code Example
+------------
+
+Here's a simplified example of backpropagation using Python and NumPy:
+
+```python
+import numpy as np
+
+# Define the loss function
+def loss(y, y_true):
+    return np.mean((y - y_true) ** 2)
+
+# Define the forward pass
+def forward_pass(x, w1, w2):
+    h = np.dot(x, w1)
+    y = np.dot(h, w2)
+    return y
+
+# Define the backward pass
+def backward_pass(y, y_true, w1, w2):
+    # Compute the error
+    error = loss(y, y_true)
+
+    # Compute the gradients
+    dh = np.dot(y_true - y, w2.T)
+    dw2 = np.dot(h.T, dh)
+    dw1 = np.dot(x.T, dh)
+
+    return error, dh, dw1, dw2
+
+# Initialize the parameters
+x = np.array([[1, 2], [3, 4]])
+y_true = np.array([2, 3])
+w1 = np.array([[5], [6]])
+w2 = np.array([[7], [8]])
+
+# Run the forward pass
+y = forward_pass(x, w1, w2)
+
+# Run the backward pass
+error, dh, dw1, dw2 = backward_pass(y, y_true, w1, w2)
+
+print(""Error:"", error)
+print(""dL/dh:"", dh)
+print(""dL/dw1:"", dw1)
+print(""dL/dw2:"", dw2)
+```
+
+Conclusion
+----------
+
+Backpropagation is a powerful algorithm for training artificial neural networks. The Chain Rule plays a crucial role in backpropagation, allowing us to compute the gradients of the loss function with respect to each layer's parameters. By understanding the Chain Rule and backpropagation, we can develop more accurate and efficient machine learning models.",88.83,163,817,19.754,SUCCESS
+6,Deep Learning,Explain the difference between CNN and RNN architectures.,"**Convolutional Neural Networks (CNNs) vs Recurrent Neural Networks (RNNs)**
+====================================================================
+
+CNNs and RNNs are two fundamental architectures in deep learning, each designed to tackle different types of data and tasks.
+
+**Convolutional Neural Networks (CNNs)**
+--------------------------------------
+
+CNNs are primarily used for image and video processing tasks, such as image classification, object detection, segmentation, and generation. They are inspired by the structure and function of the visual cortex in the human brain.
+
+**Key Characteristics:**
+
+*   **Convolutional Layers**: Apply filters to small regions of the input data (e.g., images) to detect local features.
+*   **Pooling Layers**: Downsample the feature maps to reduce spatial dimensions and retain important information.
+*   **Fully Connected Layers**: Flatten the feature maps into a 1D representation for classification or regression tasks.
+
+**Example Code (PyTorch)**
+```python
+import torch
+import torch.nn as nn
+
+class CNN(nn.Module):
+    def __init__(self):
+        super(CNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 10, kernel_size=5)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(400, 50)
+        self.fc2 = nn.Linear(50, 10)
+
+    def forward(self, x):
+        x = self.pool(nn.functional.relu(self.conv1(x)))
+        x = self.pool(x)
+        x = x.view(-1, 400)
+        x = nn.functional.relu(self.fc1(x))
+        x = self.fc2(x)
+        return x
+```
+
+**Recurrent Neural Networks (RNNs)**
+----------------------------------
+
+RNNs are designed for sequential data, such as text, speech, or time series data. They are particularly useful for tasks like language modeling, sentiment analysis, and speech recognition.
+
+**Key Characteristics:**
+
+*   **Recurrent Connections**: Each layer has connections to all previous time steps, allowing the network to capture temporal dependencies.
+*   **Activation Functions**: Typically use tanh or sigmoid activation functions to introduce non-linearity.
+
+**Example Code (PyTorch)**
+```python
+import torch
+import torch.nn as nn
+
+class RNN(nn.Module):
+    def __init__(self):
+        super(RNN, self).__init__()
+        self.rnn = nn.LSTM(input_size=10, hidden_size=20, num_layers=1, batch_first=True)
+        self.fc = nn.Linear(20, 10)
+
+    def forward(self, x):
+        h0 = torch.zeros(1, x.size(0), 20).to(x.device)
+        out, _ = self.rnn(x, h0)
+        out = out[:, -1, :]
+        out = self.fc(out)
+        return out
+```
+
+**Comparison Summary**
+--------------------
+
+|  | CNNs | RNNs |
+| --- | --- | --- |
+| **Data Type** | Images, Videos | Sequential Data (Text, Speech, Time Series) |
+| **Architecture** | Convolutional, Pooling, Fully Connected | Recurrent Connections, Activation Functions |
+| **Use Cases** | Image Classification, Object Detection, Segmentation | Language Modeling, Sentiment Analysis, Speech Recognition |
+
+In summary, CNNs are ideal for image and video processing tasks, while RNNs are suited for sequential data tasks. While CNNs are great for detecting local features, RNNs excel at capturing temporal dependencies.",90.12,161,725,17.935,SUCCESS
+7,API Engineering,Explain JWT authentication and demonstrate its implementation in FastAPI.,"**JSON Web Tokens (JWT) Authentication**
+=====================================
+
+JSON Web Tokens (JWT) is a widely used authentication mechanism that provides a compact, URL-safe means of representing claims to be transferred between two parties. The token contains a payload that can be verified and trusted by the recipient.
+
+**How JWT Works**
+----------------
+
+Here's a step-by-step overview of the JWT authentication process:
+
+1. **Registration**: A user registers with a username and password.
+2. **Login**: The user logs in with their credentials.
+3. **Token Generation**: The server generates a JWT token containing the user's claims (e.g., username, email, role).
+4. **Token Signing**: The token is signed with a secret key using a digital signature algorithm (e.g., HMAC SHA256).
+5. **Token Verification**: The client sends the token to the server, which verifies the token's signature and payload.
+
+**FastAPI Implementation**
+------------------------
+
+Here's an example implementation of JWT authentication in FastAPI:
+
+### Dependencies
+
+* `fastapi`
+* `uvicorn`
+* `python-jose`
+* `passlib`
+
+### Code
+
+```python
+from fastapi import FastAPI, Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from pydantic import BaseModel
+from jose import jwt, JWTError
+from passlib.context import CryptContext
+
+app = FastAPI()
+
+# Set up the secret key for signing and verifying JWT tokens
+SECRET_KEY = ""your_secret_key_here""
+ALGORITHM = ""HS256""
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+# Define a Pydantic model for the user
+class User(BaseModel):
+    username: str
+    email: str
+    full_name: str
+    disabled: bool
+
+# Define a Pydantic model for the token
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+# Define a Pydantic model for the token data
+class TokenData(BaseModel):
+    username: str | None = None
+
+# Set up the password context
+pwd_context = CryptContext(schemes=[""bcrypt""], default=""bcrypt"")
+
+# Define the OAuth2 scheme
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl=""token"")
+
+# Define the get_current_user function
+async def get_current_user(token: str = Depends(oauth2_scheme)):
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get(""sub"")
+        if username is None:
+            raise HTTPException(status_code=401, detail=""Could not validate credentials"")
+        user = {""username"": username}
+        return user
+    except JWTError:
+        raise HTTPException(status_code=401, detail=""Invalid token"")
+
+# Define the login endpoint
+@app.post(""/token"")
+async def login(form_data: OAuth2PasswordRequestForm = Depends()):
+    user = {""username"": form_data.username, ""full_name"": form_data.username, ""disabled"": False}
+    access_token = jwt.encode({""sub"": user[""username""], ""exp"": datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)}, SECRET_KEY, algorithm=ALGORITHM)
+    return {""access_token"": access_token, ""token_type"": ""bearer""}
+
+# Define the protected endpoint
+@app.get(""/items/{item_id}"")
+async def read_item(item_id: int, current_user: dict = Depends(get_current_user)):
+    return {""item_id"": item_id, ""user"": current_user}
+```
+
+### Explanation
+
+In this example, we define a FastAPI application with two endpoints: `/token` for login and `/items/{item_id}` for a protected endpoint.
+
+The `/token` endpoint accepts a username and password, generates a JWT token, and returns it to the client.
+
+The `/items/{item_id}` endpoint is protected by the `get_current_user` function, which verifies the JWT token sent by the client. If the token is valid, it returns the protected endpoint's response.
+
+Note that this is a simplified example and should not be used in production without proper security measures, such as HTTPS and secure storage of the secret key.
+
+### Example Use Case
+
+To test the application, you can use a tool like `curl` to send a POST request to the `/token` endpoint with the username and password:
+
+```bash
+curl -X POST \
+  http://localhost:8000/token \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d 'username=your_username&password=your_password'
+```
+
+This should return a JSON response with the JWT token:
+
+```json
+{
+  ""access_token"": ""your_access_token"",
+  ""token_type"": ""bearer""
+}
+```
+
+You can then use the access token to access the protected endpoint:
+
+```bash
+curl -X GET \
+  http://localhost:8000/items/1 \
+  -H '",89.94,162,1000,23.936,SUCCESS
+8,API Engineering,Explain API rate limiting and common implementation strategies.,"**API Rate Limiting**
+=====================
+
+API rate limiting is a technique used to control the number of requests a client can make to an API within a given time frame. This is essential to prevent abuse, denial-of-service (DoS) attacks, and ensure fair usage of resources. Rate limiting helps protect the API from excessive traffic, ensuring it remains responsive and scalable.
+
+**Why Rate Limiting is Necessary**
+--------------------------------
+
+APIs are often exposed to the public, making them vulnerable to abuse. Without rate limiting, an attacker could flood the API with requests, leading to:
+
+*   Increased latency and decreased performance
+*   Resource exhaustion (e.g., database overload)
+*   Denial-of-service (DoS) attacks
+*   Abuse of free resources
+
+**Common Rate Limiting Strategies**
+---------------------------------
+
+### 1. **Token Bucket Algorithm**
+
+The token bucket algorithm is a simple and effective rate limiting strategy. It works by maintaining a bucket that fills up with tokens at a constant rate. When a request is made, a token is removed from the bucket. If the bucket is empty, the request is blocked until more tokens are added.
+
+**Example Code (Python)**
+```python
+import time
+from collections import deque
+
+class TokenBucket:
+    def __init__(self, rate, capacity):
+        self.rate = rate  # tokens per second
+        self.capacity = capacity
+        self.tokens = deque(maxlen=capacity)
+        self.last_update = time.time()
+
+    def add_token(self):
+        current_time = time.time()
+        elapsed_time = current_time - self.last_update
+        self.last_update = current_time
+
+        # Calculate the number of tokens to add
+        tokens_to_add = int(elapsed_time * self.rate)
+
+        # Add tokens to the bucket
+        self.tokens.extend([1] * tokens_to_add)
+
+        # If the bucket is full, remove the oldest tokens
+        if len(self.tokens) > self.capacity:
+            self.tokens.popleft()
+
+    def is_allowed(self):
+        return len(self.tokens) > 0
+
+# Example usage
+bucket = TokenBucket(rate=10, capacity=100)
+while True:
+    if bucket.is_allowed():
+        bucket.add_token()
+        print(""Request allowed"")
+    else:
+        print(""Rate limit exceeded"")
+    time.sleep(1)
+```
+
+### 2. **Leaky Bucket Algorithm**
+
+The leaky bucket algorithm is similar to the token bucket algorithm but allows for a ""leak"" of tokens over time. This strategy is useful when the rate of requests is variable.
+
+**Example Code (Python)**
+```python
+import time
+from collections import deque
+
+class LeakyBucket:
+    def __init__(self, rate, capacity):
+        self.rate = rate  # tokens per second
+        self.capacity = capacity
+        self.tokens = deque(maxlen=capacity)
+        self.last_update = time.time()
+
+    def add_token(self):
+        current_time = time.time()
+        elapsed_time = current_time - self.last_update
+        self.last_update = current_time
+
+        # Calculate the number of tokens to add
+        tokens_to_add = int(elapsed_time * self.rate)
+
+        # Add tokens to the bucket
+        self.tokens.extend([1] * tokens_to_add)
+
+        # If the bucket is full, remove the oldest tokens
+        if len(self.tokens) > self.capacity:
+            self.tokens.popleft()
+
+    def is_allowed(self):
+        return len(self.tokens) > 0
+
+# Example usage
+bucket = LeakyBucket(rate=10, capacity=100)
+while True:
+    if bucket.is_allowed():
+        bucket.add_token()
+        print(""Request allowed"")
+    else:
+        print(""Rate limit exceeded"")
+    time.sleep(1)
+```
+
+### 3. **Fixed Window Algorithm**
+
+The fixed window algorithm is a simple rate limiting strategy that uses a fixed time window to track requests. This strategy is useful when the rate of requests is relatively constant.
+
+**Example Code (Python)**
+```python
+import time
+
+class FixedWindow:
+    def __init__(self, rate, window_size):
+        self.rate = rate  # requests per window
+        self.window_size = window_size
+        self.requests = []
+
+    def add_request(self):
+        current_time = time.time()
+        self.requests.append(current_time)
+
+        # Remove requests older than the window size
+        self.requests = [request for request in self.requests if request >= current_time - self.window_size]
+
+        # If the number of requests exceeds the rate, block the request
+        if len(self.requests) > self.rate:
+            print(""Rate limit exceeded"")
+            return False
+        return True
+
+# Example usage
+window = FixedWindow(rate=10, window_size=60)  # 10 requests per minute
+while True:
+    if window.add_request():
+        print(""Request allowed"")
+    time.sleep(1)
+```
+
+###",89.85,160,1000,24.174,SUCCESS
+9,System Design,Explain database sharding and replication with practical examples.,"**Database Sharding and Replication**
+=====================================
+
+Database sharding and replication are two related concepts used to improve the performance, scalability, and reliability of distributed databases. In this explanation, we'll cover the basics of sharding and replication, along with practical examples and code snippets.
+
+**What is Database Sharding?**
+-----------------------------
+
+Database sharding is a technique used to split a single database into multiple smaller databases, each containing a portion of the overall data. This is done to improve performance, scalability, and availability by distributing the data across multiple servers. Each shard contains a subset of the total data, and the data is typically organized by a specific key or range.
+
+**Types of Sharding**
+---------------------
+
+There are several types of sharding strategies:
+
+*   **Range-based sharding**: Data is divided based on a specific range (e.g., IP addresses, IDs, or timestamps).
+*   **Hash-based sharding**: Data is divided based on a hash function applied to the data or a unique identifier.
+*   **Range-based sharding with hash**: A combination of range-based and hash-based sharding.
+
+**What is Database Replication?**
+---------------------------------
+
+Database replication is the process of maintaining multiple copies of data across different servers. This ensures that data is available even in case of failures or network partitions. There are two types of replication:
+
+*   **Master-slave replication**: One primary server (master) replicates data to multiple secondary servers (slaves).
+*   **Peer-to-peer replication**: All servers replicate data with each other.
+
+**Types of Replication**
+-------------------------
+
+There are several types of replication strategies:
+
+*   **Synchronous replication**: Data is replicated in real-time, ensuring that all servers have the same data.
+*   **Asynchronous replication**: Data is replicated at a later time, allowing for faster write performance.
+*   **Conflict-free replicated data types (CRDTs)**: Data is replicated in a way that ensures consistency even in the presence of conflicts.
+
+**Practical Example: Sharding with MySQL**
+-----------------------------------------
+
+Let's consider a simple e-commerce application with 100,000 users. We can shard the users table based on the first letter of their username.
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    username VARCHAR(255),
+    email VARCHAR(255)
+);
+
+CREATE TABLE users_shard1 (
+    id INT PRIMARY KEY,
+    username VARCHAR(255),
+    email VARCHAR(255)
+);
+
+CREATE TABLE users_shard2 (
+    id INT PRIMARY KEY,
+    username VARCHAR(255),
+    email VARCHAR(255)
+);
+
+-- Insert data into users table
+INSERT INTO users (id, username, email) VALUES
+(1, 'John', 'john@example.com'),
+(2, 'Jane', 'jane@example.com'),
+(3, 'Bob', 'bob@example.com'),
+...
+
+-- Shard data based on the first letter of the username
+INSERT INTO users_shard1 (id, username, email) VALUES
+(1, 'J', 'john@example.com'),
+(2, 'J', 'jane@example.com'),
+(3, 'B', 'bob@example.com'),
+...
+
+-- Query data from users_shard1
+SELECT * FROM users_shard1 WHERE username LIKE 'J%';
+```
+
+**Practical Example: Replication with MySQL**
+--------------------------------------------
+
+Let's consider a simple blog application with 100,000 posts. We can replicate the posts table to multiple servers to ensure high availability.
+
+```sql
+CREATE TABLE posts (
+    id INT PRIMARY KEY,
+    title VARCHAR(255),
+    content TEXT
+);
+
+CREATE TABLE posts_master (
+    id INT PRIMARY KEY,
+    title VARCHAR(255),
+    content TEXT
+);
+
+CREATE TABLE posts_slave (
+    id INT PRIMARY KEY,
+    title VARCHAR(255),
+    content TEXT
+);
+
+-- Insert data into posts table
+INSERT INTO posts (id, title, content) VALUES
+(1, 'Post 1', 'This is post 1'),
+(2, 'Post 2', 'This is post 2'),
+(3, 'Post 3', 'This is post 3'),
+...
+
+-- Replicate data to posts_master and posts_slave
+INSERT INTO posts_master (id, title, content) VALUES
+(1, 'Post 1', 'This is post 1'),
+(2, 'Post 2', 'This is post 2'),
+(3, 'Post 3', 'This is post 3'),
+...
+
+-- Query data from posts_master
+SELECT * FROM posts_master WHERE title LIKE 'Post%';
+```
+
+**Code Example: Sharding and Replication with Python**
+------------------------------------------------
+
+Here's an example of how to shard and replicate data using Python and the `mysql-connector-python` library:
+
+```python
+import mysql.connector
+from mysql.connector import Error
+
+# Create a connection to the database
+cnx = mysql.connector.connect(
+    user='username',",86.51,161,1000,23.755,SUCCESS
+10,System Design,Design a scalable URL shortening service and explain its architecture.,"**Scalable URL Shortening Service Architecture**
+=============================================
+
+**Overview**
+------------
+
+A scalable URL shortening service is a web application that takes a long URL as input and returns a shortened version of it. The shortened URL is then stored in a database and linked back to the original URL. This service is useful for tracking clicks on shortened URLs, improving user experience, and reducing the risk of URL collisions.
+
+**System Components**
+-------------------
+
+### 1. Frontend
+
+*   **Client-side**: The client-side application is responsible for handling user input, generating shortened URLs, and sending requests to the backend API.
+*   **Client-side Framework**: We can use a JavaScript framework like React or Angular to build the client-side application.
+
+### 2. Backend
+
+*   **Server-side Framework**: We can use a Python web framework like Flask or Django to build the backend API.
+*   **Database**: We can use a NoSQL database like MongoDB or Redis to store the shortened URLs and their corresponding original URLs.
+
+### 3. Database Schema
+
+The database schema consists of two collections:
+
+*   **urls**: Stores the shortened URLs and their corresponding original URLs.
+*   **clicks**: Stores the click history for each shortened URL.
+
+**Database Schema (MongoDB)**
+```json
+// urls collection
+{
+    ""_id"": ObjectId,
+    ""original_url"": String,
+    ""short_url"": String,
+    ""clicks"": Number
+}
+
+// clicks collection
+{
+    ""_id"": ObjectId,
+    ""short_url"": String,
+    ""click_time"": Date
+}
+```
+
+**Backend API Endpoints**
+------------------------
+
+### 1. Shorten URL
+
+*   **POST /shorten**: Takes a long URL as input and returns a shortened URL.
+*   **Request Body**: `original_url: String`
+*   **Response**: `short_url: String`
+
+### 2. Get Short URL
+
+*   **GET /shorten/{short_url}**: Returns the original URL associated with a shortened URL.
+*   **Path Parameter**: `short_url: String`
+*   **Response**: `original_url: String`
+
+### 3. Get Click History
+
+*   **GET /clicks/{short_url}**: Returns the click history for a shortened URL.
+*   **Path Parameter**: `short_url: String`
+*   **Response**: `clicks: [Date]`
+
+**Backend Implementation (Python)**
+```python
+from flask import Flask, request, jsonify
+from flask_pymongo import PyMongo
+from datetime import datetime
+
+app = Flask(__name__)
+app.config[""MONGO_URI""] = ""mongodb://localhost:27017/mydatabase""
+mongo = PyMongo(app)
+
+@app.route(""/shorten"", methods=[""POST""])
+def shorten_url():
+    original_url = request.json[""original_url""]
+    short_url = generate_short_url()
+    mongo.db.urls.insert_one({""original_url"": original_url, ""short_url"": short_url, ""clicks"": 0})
+    return jsonify({""short_url"": short_url})
+
+@app.route(""/shorten/<short_url>"")
+def get_original_url(short_url):
+    url = mongo.db.urls.find_one({""short_url"": short_url})
+    if url:
+        return jsonify({""original_url"": url[""original_url""]})
+    else:
+        return jsonify({""error"": ""URL not found""})
+
+@app.route(""/clicks/<short_url>"")
+def get_clicks(short_url):
+    clicks = mongo.db.clicks.find({""short_url"": short_url})
+    return jsonify([click[""click_time""] for click in clicks])
+
+def generate_short_url():
+    # Generate a unique short URL
+    # For simplicity, we can use a simple incrementing counter
+    counter = 0
+    while True:
+        short_url = f""short.url/{counter}""
+        if not mongo.db.urls.find_one({""short_url"": short_url}):
+            return short_url
+        counter += 1
+```
+
+**Scalability Considerations**
+-----------------------------
+
+*   **Horizontal Scaling**: We can scale the backend API by adding more instances of the Flask application behind a load balancer.
+*   **Database Scaling**: We can scale the database by adding more instances of the MongoDB cluster.
+*   **Caching**: We can use caching mechanisms like Redis or Memcached to reduce the load on the database and improve performance.
+
+**Conclusion**
+----------
+
+In this design, we have created a scalable URL shortening service that can handle a large volume of requests. The service uses a NoSQL database to store the shortened URLs and their corresponding original URLs, and a caching mechanism to improve performance. The backend API is built using a Python web framework and can be scaled horizontally and vertically to handle a large volume of requests.",87.75,162,966,23.855,SUCCESS

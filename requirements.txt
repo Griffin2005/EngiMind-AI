@@ -1,0 +1,7 @@
+nugen-sdk==2026.11.4
+python-dotenv
+requests
+fastapi
+uvicorn
+streamlit
+pydantic

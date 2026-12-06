@@ -1,0 +1,43 @@
+API ENGINEERING KNOWLEDGE BASE
+
+1. What an API is
+An application programming interface defines how software components communicate. A web API commonly exposes resources or operations over HTTP. Clients send requests to endpoints and receive responses, often encoded as JSON. Good API design makes behavior predictable, secure, observable, and maintainable for both clients and service owners.
+
+2. HTTP fundamentals
+An HTTP request contains a method, URL, headers, and sometimes a body. GET retrieves a representation and should not change server state. POST commonly creates a resource or triggers an operation. PUT replaces a resource representation, while PATCH applies a partial update. DELETE requests removal. HEAD retrieves response headers without the response body. The exact semantics should be documented and consistently implemented.
+
+Status codes communicate outcomes. 200 indicates success, 201 indicates resource creation, and 204 indicates success with no response body. 400 indicates a malformed or invalid request, 401 means authentication is required or invalid, 403 means the caller is not permitted, and 404 means the resource was not found. 409 indicates a conflict, 422 is often used for semantically invalid input, 429 indicates rate limiting, and 5xx codes indicate server-side failures.
+
+3. REST design
+REST-style APIs expose resources through stable URLs and use HTTP methods to describe operations. Use nouns for resource paths, consistent pluralization, and predictable nesting. Avoid encoding actions into every URL when standard HTTP methods are sufficient. Represent related resources with links or identifiers. Use pagination for large collections, commonly with limit and cursor parameters. Document filtering, sorting, and ordering behavior.
+
+4. Request and response contracts
+Define schemas for request bodies, query parameters, and responses. Validate inputs at the boundary and return structured error responses. Do not expose internal stack traces or database details to clients. Use consistent field names, date formats, null behavior, and error structures. Version APIs when a change would break existing clients. Add fields compatibly where possible and communicate deprecation timelines.
+
+5. Authentication and authorization
+Authentication establishes who a caller is. Authorization determines what that caller may do. API keys are simple credentials and should be treated as secrets. Bearer tokens are commonly sent in the Authorization header over HTTPS. OAuth 2.0 supports delegated authorization flows, while OpenID Connect adds an identity layer. Use short-lived tokens where practical, rotate credentials, apply least privilege, and revoke compromised keys.
+
+Never put secrets in URLs because URLs may be stored in logs and browser history. Do not commit keys to source control. Validate token signature, issuer, audience, and expiry when using signed tokens. Apply authorization checks to every protected resource, not only at the user interface.
+
+6. FastAPI concepts
+FastAPI is a Python framework for building APIs using standard Python type hints. A route decorator associates a function with an HTTP method and path. Pydantic models define and validate request and response data. Dependency injection provides shared components such as authenticated users, database sessions, and configuration. Async route handlers are useful when the underlying operations are asynchronous; calling blocking code inside an async handler can still block the event loop.
+
+A small FastAPI service should separate route definitions, business logic, data access, schemas, and configuration as the application grows. Use response models to control output. Add exception handlers for consistent errors. Generate and inspect the OpenAPI schema, and keep documentation accurate.
+
+7. Reliability and retries
+Network calls can fail because of timeouts, DNS issues, rate limits, or remote server errors. Set connection and read timeouts. Retry only failures that are likely to be transient. Use bounded exponential backoff with jitter to avoid synchronized retry storms. Respect Retry-After when provided. Do not blindly retry non-idempotent operations because a request may have succeeded even if the response was lost. Use idempotency keys for operations that must not be duplicated.
+
+8. Performance and scalability
+Measure latency at the client and server. Use connection pooling, caching for safe repeatable reads, database indexes, and pagination. Avoid returning huge payloads. Apply rate limits and resource quotas. Background jobs are useful for long-running tasks; return a job identifier and expose a status endpoint rather than holding an HTTP request open indefinitely. Use queues when work must be decoupled from request handling.
+
+9. Security
+Use HTTPS. Validate and constrain user input. Limit upload size and accepted file types. Protect against injection by using parameterized database queries and safe serialization. Apply CORS narrowly rather than allowing every origin by default. Avoid logging authorization headers, passwords, tokens, or sensitive payloads. Keep dependencies patched and configure security headers where relevant. Rate-limit expensive endpoints and protect against denial-of-service patterns.
+
+10. Testing and observability
+Unit-test business logic, integration-test database and service boundaries, and run contract tests against API schemas. Test success cases, invalid payloads, missing credentials, permission failures, rate limits, timeouts, and upstream errors. Logs should include request identifiers and useful context. Metrics should cover request count, error rate, latency percentiles, and saturation. Distributed tracing helps follow requests across multiple services.
+
+11. Engineering example
+Suppose an endpoint accepts a document and starts an asynchronous analysis job. The API validates file size and type, stores the file in controlled storage, creates a job record, and returns 202 Accepted with a job identifier. A worker processes the document and updates job status. The client polls a status endpoint or receives a callback. The service uses idempotency protection to avoid duplicate jobs and records errors without exposing internal details.
+
+12. API design checklist
+Define the contract before implementation. Choose correct HTTP methods and status codes. Validate inputs. Authenticate and authorize every protected operation. Set timeouts. Handle retries safely. Paginate large responses. Version breaking changes. Document examples and error formats. Add automated tests, logs, metrics, and traces. Treat credentials and user data as sensitive throughout the request lifecycle.

@@ -1,0 +1,49 @@
+SYSTEM DESIGN ENGINEERING KNOWLEDGE BASE
+
+1. Purpose of system design
+System design describes how software components work together to meet functional and non-functional requirements. Functional requirements define what the system does. Non-functional requirements describe qualities such as availability, latency, scalability, security, durability, maintainability, and cost. Good design begins by clarifying users, workloads, constraints, and failure expectations rather than immediately selecting technologies.
+
+2. Requirements and estimation
+Clarify core user journeys, read and write patterns, peak traffic, data size, retention, geographic distribution, and consistency needs. Estimate requests per second, storage growth, and bandwidth using explicit assumptions. Separate average load from peak load. Capacity estimates are approximate and should be validated through measurement and load testing.
+
+3. Common architecture components
+A client communicates with an application server through an API gateway or load balancer. Application services implement business logic. Databases persist structured or unstructured data. Caches store frequently accessed results. Message queues decouple producers from consumers. Object storage holds large files. Observability systems collect logs, metrics, and traces. Each component introduces operational complexity, so use only what the requirements justify.
+
+4. Load balancing and scaling
+A load balancer distributes requests across healthy service instances. Health checks help avoid routing traffic to failed instances. Horizontal scaling adds more instances; vertical scaling increases resources on an existing instance. Stateless services are easier to scale horizontally because any healthy instance can handle a request. Session state can be stored in a shared data store or represented through secure tokens, depending on requirements.
+
+5. Caching
+A cache reduces repeated computation or database access. Common patterns include cache-aside, read-through, and write-through. Cache-aside loads data from the source when it is missing and then stores it in the cache. Time-to-live values limit how long entries remain valid. Cache invalidation is difficult because cached data can become stale. Define consistency expectations and invalidation behavior explicitly. Monitor hit rate, memory usage, evictions, and stale reads.
+
+6. Databases and data modeling
+Relational databases provide structured schemas, transactions, and joins. They are appropriate when data relationships and transactional integrity are important. NoSQL systems include document, key-value, wide-column, and graph databases; they support different access patterns and scaling models. Choose based on query requirements, consistency, data shape, operational expertise, and cost rather than popularity.
+
+Indexes accelerate reads for selected query patterns but consume storage and add write overhead. Database normalization reduces duplication and update anomalies. Denormalization can improve read performance when carefully managed. Transactions provide atomicity and consistency within defined boundaries. Understand isolation levels and the consequences of concurrent updates.
+
+7. Consistency and availability
+Distributed systems must handle communication delays, partial failures, and network partitions. Strong consistency aims for reads to reflect the latest committed write according to the system's consistency model. Eventual consistency permits temporary divergence while replicas converge. The appropriate choice depends on business requirements. For example, a financial balance may require stronger consistency than a social feed counter.
+
+Availability is the proportion of time a service is usable. Redundancy, health checks, failover, replication, and graceful degradation can improve availability. Replication does not eliminate all failure modes; replicas may share dependencies or replicate corrupted data. Backups and tested restoration procedures remain essential.
+
+8. Asynchronous processing and messaging
+Queues allow services to process work independently of the original request. A producer publishes a message and a consumer processes it. This supports buffering, retries, and workload smoothing. Consumers should be idempotent because messages may be delivered more than once. Dead-letter queues isolate messages that repeatedly fail. Message ordering, delivery guarantees, retention, and replay behavior must be understood.
+
+9. Reliability and fault tolerance
+A timeout prevents a caller from waiting indefinitely. Retries can recover from transient failures but should be bounded and use backoff. Circuit breakers temporarily stop calls to an unhealthy dependency. Bulkheads isolate resource pools so one failing component does not exhaust the entire system. Graceful degradation provides reduced functionality when optional dependencies fail. Define service-level indicators such as latency, availability, and error rate, then set service-level objectives.
+
+10. Security and privacy
+Apply least privilege to service identities and users. Encrypt data in transit and at rest where appropriate. Store secrets in a secret manager, rotate them, and avoid exposing them in logs. Validate inputs and enforce authorization at service boundaries. Minimize personal data collection and define retention and deletion policies. Threat modeling identifies assets, trust boundaries, attackers, and possible abuse paths.
+
+11. Observability and operations
+Logs describe events, metrics quantify system behavior, and traces show request paths across components. Use correlation identifiers to connect events. Monitor latency percentiles, throughput, errors, saturation, queue depth, database health, and cache behavior. Alerts should be actionable and tied to user impact. Maintain runbooks, incident procedures, backups, deployment rollback, and disaster recovery plans.
+
+12. Design example: document processing platform
+A client uploads a document through an API gateway. The application validates the file, stores it in object storage, creates a database record, and publishes a processing message. A worker extracts text and runs analysis. The worker updates job status and stores results. The client checks status through an API. This architecture separates interactive requests from slow processing.
+
+Important design decisions include maximum upload size, file validation, malware scanning, access control, duplicate detection, retry behavior, worker concurrency, job timeouts, and result retention. The processing operation should be idempotent so a retried message does not create duplicate results. A dead-letter queue and operator workflow handle repeatedly failing jobs.
+
+13. Trade-offs
+There is no universally best architecture. A monolith can be simpler to develop, test, and deploy for a small team. Microservices can support independent scaling and ownership but introduce network failures, distributed tracing, deployment coordination, and data consistency challenges. A relational database may simplify transactions, while a specialized store may better fit a particular access pattern. Evaluate trade-offs against requirements and team capabilities.
+
+14. System design interview method
+Start by clarifying functional and non-functional requirements. Estimate scale with transparent assumptions. Define APIs and data models. Draw the high-level components and request flow. Identify bottlenecks and failure modes. Discuss scaling, caching, partitioning, replication, consistency, security, and observability. Explain trade-offs and revisit assumptions when requirements change. Strong system design is a reasoned response to constraints, not a list of fashionable technologies.
